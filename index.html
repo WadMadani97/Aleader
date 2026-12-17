@@ -4,12 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#081426">
-<meta name="description" content="الأستاذ محمد يوسف محمد – الليدر، أستاذ الفيزياء بمدينة ود مدني. كتب للتنزيل، وتواصل بالمكالمات والواتساب.">
-<title>الأستاذ محمد يوسف محمد | الليدر – الفيزياء</title>
+<meta name="description" content="الأستاذ محمد يوسف الليدر، أستاذ الفيزياء بمدينة ود مدني. كتب للتنزيل، وتواصل بالمكالمات والواتساب.">
+<title>الأستاذ محمد يوسف الليدر | الفيزياء</title>
 <link rel="icon" type="image/png" href="images/crown.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الليدر">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* موقع الأستاذ محمد يوسف محمد - الليدر: التنسيق */
+/* موقع الأستاذ محمد يوسف الليدر: التنسيق */
 :root{--navy:#081426;--navy2:#0f2647;--blue:#1d4ed8;--cyan:#45d6e8;--gold:#ffc93c;--paper:#f5f8fd;--card:#fff;--ink:#14203a;--muted:#55627d;--line:#dce4f2;--tint:#e9f0fd;--accent:#1d4ed8}
 @media (prefers-color-scheme:dark){:root{--paper:#0b1426;--card:#132038;--ink:#edf3ff;--muted:#a6b6d4;--line:#263656;--tint:#0f1c33;--accent:#45d6e8}}
 *{box-sizing:border-box}
@@ -78,7 +83,7 @@ section{padding-block:68px}
 .contact h2{color:var(--gold);font-size:clamp(28px,5vw,40px)}
 .phone{display:inline-block;direction:ltr;font-size:clamp(22px,4.5vw,28px);font-weight:800;margin:6px 0 2px;padding:4px 18px;border:1px solid #ffffff2e;border-radius:30px;background:#ffffff10}
 .contact .btns{justify-content:center}
-footer{background:var(--navy);color:#9fb1cc;text-align:center;padding:24px 16px 96px;font-size:14px;border-top:1px solid #ffffff14}
+footer{background:var(--navy);color:#9fb1cc;text-align:center;padding:24px 16px 18px;font-size:14px;border-top:1px solid #ffffff14}
 .fab{position:fixed;left:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px #0006;z-index:30}
 .fab svg{width:30px;height:30px}
 @media (max-width:800px){
@@ -127,15 +132,67 @@ footer strong{color:#fff}
 .dbtn:hover{border-color:var(--cyan);color:var(--cyan)}
 .dbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dnum{font-weight:700;color:#fff;font-size:14px}
+
+/* ===== تعديلات: الكتب أصغر + أوراق العمل + التثبيت ===== */
+.cover{width:min(150px,62%);padding:14px 10px;margin-bottom:14px;box-shadow:0 10px 20px #0004}
+.cover b{font-size:32px}
+.cover span{font-size:18px}
+.cover small{font-size:12px}
+.cover .crown{width:44px}
+.book{padding:18px}
+.book h3{font-size:18px}
+.book p{font-size:14px;margin-bottom:12px}
+.book .btn{min-height:44px;font-size:15px;padding:8px 16px}
+@media (min-width:801px){.books-grid{max-width:900px;margin-inline:auto}}
+.head.sub{margin-top:54px}
+.sheets{grid-template-columns:repeat(3,1fr)}
+.sheet{padding:16px}
+.sheet .sico{width:54px;height:54px;border-radius:15px;margin:0 auto 10px;display:grid;place-items:center;background:var(--sc);color:#fff}
+.sheet .sico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet h3{font-size:17px;margin-block:2px}
+.sheet p{font-size:13px;margin-bottom:12px}
+.sheet .btn{background:var(--sc)}
+.sheet .btn[aria-disabled=true]{background:var(--line)}
+@media (min-width:801px){.sheets{max-width:900px;margin-inline:auto}}
+@media (max-width:800px){.sheets{grid-template-columns:1fr 1fr;max-width:none;gap:12px}
+.sheet .btn{font-size:13px;padding:8px 8px;gap:5px}
+.sheet .btn svg{width:17px;height:17px}}
+.topbar{display:none;background:linear-gradient(90deg,#1d4ed8,#0b2367);color:#fff;padding:8px 0;font-weight:700;font-size:14px}
+.topbar.show{display:block}
+.topbar .wrap{display:flex;align-items:center;gap:10px}
+.topbar span{flex:1;line-height:1.5}
+.topbar .tb{background:var(--gold);color:#2b1f00;border:0;border-radius:10px;padding:6px 18px;font:800 14px "Cairo",sans-serif;cursor:pointer}
+.topbar .x{background:none;border:0;color:#fff;font-size:24px;line-height:1;padding:2px 8px;cursor:pointer}
+.install-btn{display:none;order:5;align-items:center;gap:7px;min-height:42px;padding:6px 16px;border-radius:12px;border:0;background:var(--gold);color:#2b1f00;font:800 14px "Cairo",sans-serif;cursor:pointer;white-space:nowrap}
+.install-btn.show{display:inline-flex}
+.install-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:800px){.install-btn{order:0;margin-inline-start:auto;padding:6px 12px;min-height:40px;font-size:13px}}
+@media (max-width:360px){.install-btn span{display:none}.install-btn{padding:6px 10px}}
+.help{display:none;position:fixed;inset:0;z-index:60;background:#000a;align-items:center;justify-content:center;padding:20px}
+.help.show{display:flex}
+.help .box{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;max-width:380px;text-align:center}
+.help h3{font-size:22px;margin-bottom:8px}
+.help p{margin:0 0 16px;color:var(--muted)}
+.toast{position:fixed;top:14px;inset-inline:16px;margin-inline:auto;width:max-content;max-width:calc(100% - 32px);background:#16a34a;color:#fff;font-weight:800;padding:10px 20px;border-radius:14px;z-index:70;box-shadow:0 8px 22px #0005;opacity:0;pointer-events:none;transform:translateY(-20px);transition:.35s}
+.toast.show{opacity:1;transform:none}
 </style>
 </head>
 <body>
 
+<div class="topbar" id="installBar" role="region" aria-label="تثبيت التطبيق">
+  <div class="wrap">
+    <span>📲 ثبّت تطبيق الليدر على هاتفك للوصول السريع</span>
+    <button class="tb" id="installBarBtn" type="button">تثبيت</button>
+    <button class="x" id="installBarX" type="button" aria-label="إغلاق">×</button>
+  </div>
+</div>
+
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#home"><b class="crown" aria-hidden="true"></b><span>الليدر في الفيزياء<small>الأستاذ محمد يوسف محمد</small></span></a>
+    <a class="brand" href="#home"><b class="crown" aria-hidden="true"></b><span>الليدر في الفيزياء<small>الأستاذ محمد يوسف الليدر</small></span></a>
+    <button class="install-btn" id="installBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تثبيت التطبيق</span></button>
     <button class="menu" aria-label="القائمة" aria-expanded="false">☰</button>
-    <nav><a href="#home">الرئيسية</a><a href="#method">طريقة الشرح</a><a href="#books">الكتب</a><a href="#topics">المنهج</a><a href="#about">عن الأستاذ</a><a href="#contact">تواصل معنا</a></nav>
+    <nav><a href="#home">الرئيسية</a><a href="#method">طريقة الشرح</a><a href="#books">الكتب</a><a href="#worksheets">أوراق العمل</a><a href="#topics">المنهج</a><a href="#about">عن الأستاذ</a><a href="#contact">تواصل معنا</a></nav>
   </div>
 </header>
 
@@ -145,14 +202,14 @@ footer strong{color:#fff}
     <div>
       <span class="tag">✦ أستاذ الفيزياء – ود مدني</span>
       <div class="title"><span class="crown" aria-hidden="true"></span><h1>الليدر<span class="sub2" style="-webkit-text-fill-color:#fff">في الفيزياء</span></h1></div>
-      <p class="name">أ. محمد يوسف محمد</p>
+      <p class="name">أ. محمد يوسف الليدر</p>
       <p class="lead">افهم الفيزياء وخلّي المسائل أسهل. نفهم القانون من أصله، ثم نحل خطوة بخطوة حتى تتعامل مع أي سؤال بثقة.</p>
-      <div class="btns"><a class="btn wa" href="https://wa.me/249123779919" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>راسل الأستاذ واتساب</a><a class="btn call" href="tel:+249123779919"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>اتصل الآن</a><a class="btn ghost" href="#books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>الكتب</a></div>
+      <div class="btns"><a class="btn wa" href="https://wa.me/249123779919?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%D9%87%D8%A7." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>راسل الأستاذ واتساب</a><a class="btn call" href="tel:+249123779919"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>اتصل الآن</a><a class="btn ghost" href="#books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>الكتب</a></div>
       <div class="btns social"><a class="btn fb" href="https://www.facebook.com/share/1g7kzJBuJZ/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7.500a.8.8 0 0 1 .8-.8H16V3Z"/></svg>فيسبوك</a><a class="btn tt" href="https://www.tiktok.com/@physicsleader" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.500a4 4 0 1 1-4-4M14 3c.3 3 2.500 5 5.500 5.200"/></svg>تيك توك</a></div>
     </div>
     <div class="visual">
       <svg viewBox="0 0 400 400" role="img" aria-label="رسم متحرك لذرة"><g class="spin "><g transform="rotate(0 200 200)"><ellipse cx="200" cy="200" rx="188" ry="70" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="388" cy="200" r="9" fill="#ffc93c"/></g></g><g class="spin s2"><g transform="rotate(60 200 200)"><ellipse cx="200" cy="200" rx="188" ry="70" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="388" cy="200" r="9" fill="#45d6e8"/></g></g><g class="spin s3"><g transform="rotate(120 200 200)"><ellipse cx="200" cy="200" rx="188" ry="70" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="388" cy="200" r="9" fill="#ffc93c"/></g></g></svg>
-      <div class="portrait"><img src="images/personal-photo.jpg" alt="الأستاذ محمد يوسف محمد"></div>
+      <div class="portrait"><img src="images/personal-photo.jpg" alt="الأستاذ محمد يوسف الليدر"></div>
       <span class="float" style="top:6%;right:0">F = ma</span>
       <span class="float" style="bottom:8%;left:0">E = mc²</span>
     </div>
@@ -173,27 +230,73 @@ footer strong{color:#fff}
 <section class="band" id="books">
   <div class="wrap">
     <div class="head"><h2>مكتبة الليدر</h2><p>حمّل كتب الفيزياء مباشرة بصيغة PDF.</p></div>
-    <div class="grid">
-      <!-- ========== الكتاب الأول: عدّل العنوان والوصف واسم الملف ========== -->
+    <div class="grid books-grid">
+      <!-- ========== كتاب الصف الأول ثانوي ========== -->
       <article class="card book">
-        <div class="cover" style="--c1:#1d4ed8;--c2:#0b2367" aria-hidden="true"><small>الأستاذ محمد يوسف</small><div><i class="crown"></i><span>الفيزياء</span><br><small>الكتاب الأول</small></div><small>الليدر</small></div>
-        <h3>الكتاب الأول</h3>
+        <div class="cover" style="--c1:#1d4ed8;--c2:#0b2367" aria-hidden="true"><small>الأستاذ محمد يوسف</small><div><i class="crown"></i><span>الفيزياء</span><br><small>الصف الأول ثانوي</small></div><small>الليدر</small></div>
+        <h3>كتاب الصف الأول ثانوي</h3>
         <p>كتاب الفيزياء بصيغة PDF للمذاكرة والمراجعة.</p>
         <a class="btn dl" href="books/book1.pdf" download="book1.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الكتاب PDF</span></a>
       </article>
-      <!-- ========== الكتاب الثاني: عدّل العنوان والوصف واسم الملف ========== -->
+      <!-- ========== كتاب الصف الثاني ثانوي ========== -->
       <article class="card book">
-        <div class="cover" style="--c1:#0f8f8a;--c2:#06403f" aria-hidden="true"><small>الأستاذ محمد يوسف</small><div><i class="crown"></i><span>الفيزياء</span><br><small>الكتاب الثاني</small></div><small>الليدر</small></div>
-        <h3>الكتاب الثاني</h3>
+        <div class="cover" style="--c1:#0f8f8a;--c2:#06403f" aria-hidden="true"><small>الأستاذ محمد يوسف</small><div><i class="crown"></i><span>الفيزياء</span><br><small>الصف الثاني ثانوي</small></div><small>الليدر</small></div>
+        <h3>كتاب الصف الثاني ثانوي</h3>
         <p>كتاب الفيزياء بصيغة PDF للمذاكرة والمراجعة.</p>
         <a class="btn dl" href="books/book2.pdf" download="book2.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الكتاب PDF</span></a>
       </article>
-      <!-- ========== الكتاب الثالث: عدّل العنوان والوصف واسم الملف ========== -->
+      <!-- ========== كتاب الصف الثالث ثانوي ========== -->
       <article class="card book">
-        <div class="cover" style="--c1:#6d3bd1;--c2:#2b1260" aria-hidden="true"><small>الأستاذ محمد يوسف</small><div><i class="crown"></i><span>الفيزياء</span><br><small>الكتاب الثالث</small></div><small>الليدر</small></div>
-        <h3>الكتاب الثالث</h3>
+        <div class="cover" style="--c1:#6d3bd1;--c2:#2b1260" aria-hidden="true"><small>الأستاذ محمد يوسف</small><div><i class="crown"></i><span>الفيزياء</span><br><small>الصف الثالث ثانوي</small></div><small>الليدر</small></div>
+        <h3>كتاب الصف الثالث ثانوي</h3>
         <p>كتاب الفيزياء بصيغة PDF للمذاكرة والمراجعة.</p>
         <a class="btn dl" href="books/book3.pdf" download="book3.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الكتاب PDF</span></a>
+      </article>
+    </div>
+
+    <div class="head sub" id="worksheets"><h2>أوراق عمل</h2><p>حمّل أوراق العمل والتدريبات بصيغة PDF.</p></div>
+    <div class="grid sheets">
+      <!-- ========== ورقة عمل 1: عدّل العنوان واسم الملف ========== -->
+      <article class="card book sheet" style="--sc:#1d4ed8">
+        <div class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>ورقة عمل 1</h3>
+        <p>ورقة تدريب في الفيزياء بصيغة PDF.</p>
+        <a class="btn dl" href="worksheets/sheet1.pdf" download="sheet1.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الورقة PDF</span></a>
+      </article>
+      <!-- ========== ورقة عمل 2: عدّل العنوان واسم الملف ========== -->
+      <article class="card book sheet" style="--sc:#0f8f8a">
+        <div class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>ورقة عمل 2</h3>
+        <p>ورقة تدريب في الفيزياء بصيغة PDF.</p>
+        <a class="btn dl" href="worksheets/sheet2.pdf" download="sheet2.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الورقة PDF</span></a>
+      </article>
+      <!-- ========== ورقة عمل 3: عدّل العنوان واسم الملف ========== -->
+      <article class="card book sheet" style="--sc:#6d3bd1">
+        <div class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>ورقة عمل 3</h3>
+        <p>ورقة تدريب في الفيزياء بصيغة PDF.</p>
+        <a class="btn dl" href="worksheets/sheet3.pdf" download="sheet3.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الورقة PDF</span></a>
+      </article>
+      <!-- ========== ورقة عمل 4: عدّل العنوان واسم الملف ========== -->
+      <article class="card book sheet" style="--sc:#d9480f">
+        <div class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>ورقة عمل 4</h3>
+        <p>ورقة تدريب في الفيزياء بصيغة PDF.</p>
+        <a class="btn dl" href="worksheets/sheet4.pdf" download="sheet4.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الورقة PDF</span></a>
+      </article>
+      <!-- ========== ورقة عمل 5: عدّل العنوان واسم الملف ========== -->
+      <article class="card book sheet" style="--sc:#0b7285">
+        <div class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>ورقة عمل 5</h3>
+        <p>ورقة تدريب في الفيزياء بصيغة PDF.</p>
+        <a class="btn dl" href="worksheets/sheet5.pdf" download="sheet5.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الورقة PDF</span></a>
+      </article>
+      <!-- ========== ورقة عمل 6: عدّل العنوان واسم الملف ========== -->
+      <article class="card book sheet" style="--sc:#c2255c">
+        <div class="sico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>ورقة عمل 6</h3>
+        <p>ورقة تدريب في الفيزياء بصيغة PDF.</p>
+        <a class="btn dl" href="worksheets/sheet6.pdf" download="sheet6.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>تنزيل الورقة PDF</span></a>
       </article>
     </div>
   </div>
@@ -210,8 +313,8 @@ footer strong{color:#fff}
   <div class="wrap about">
     <p class="quote">«الفيزياء ليست حفظ قوانين، بل فهم كيف يعمل العالم»</p>
     <div>
-      <h2>الأستاذ محمد يوسف محمد</h2>
-      <p>المعروف بلقب «الليدر»، أستاذ الفيزياء بمدينة ود مدني. تواصل معه للاستفسار عن الدروس ومواعيدها.</p>
+      <h2>الأستاذ محمد يوسف الليدر</h2>
+      <p>أستاذ الفيزياء بمدينة ود مدني. تواصل معه للاستفسار عن الدروس ومواعيدها.</p>
       <ul class="points"><li>شرح مبسّط ومنظّم</li><li>التركيز على الفهم</li><li>التدرّج في حل المسائل</li><li>التواصل المباشر</li></ul>
     </div>
   </div>
@@ -221,8 +324,7 @@ footer strong{color:#fff}
   <div class="wrap">
     <h2>جاهز تخلي الفيزياء أسهل؟</h2>
     <p>للاستفسار عن الدروس، تواصل مباشرة مع الأستاذ.</p>
-    <a class="phone" href="tel:+249123779919">0123779919</a>
-    <div class="btns"><a class="btn wa" href="https://wa.me/249123779919" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>واتساب</a><a class="btn ghost" href="tel:+249123779919"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>اتصل الآن</a></div>
+    <div class="btns"><a class="btn wa" href="https://wa.me/249123779919?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%D9%87%D8%A7." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>واتساب</a><a class="btn ghost" href="tel:+249123779919"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>اتصل الآن</a></div>
     <p class="follow">تابع منصاتنا</p>
     <div class="btns social"><a class="btn fb" href="https://www.facebook.com/share/1g7kzJBuJZ/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7.500a.8.8 0 0 1 .8-.8H16V3Z"/></svg>فيسبوك</a><a class="btn tt" href="https://www.tiktok.com/@physicsleader" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12.500a4 4 0 1 1-4-4M14 3c.3 3 2.500 5 5.500 5.200"/></svg>تيك توك</a></div>
   </div>
@@ -231,43 +333,99 @@ footer strong{color:#fff}
 
 <footer>
   <div class="wrap">
-    <p class="copy">© <span id="year">2026</span> الأستاذ محمد يوسف محمد (الليدر)</p>
+    <p class="copy">© <span id="year">2026</span> الأستاذ محمد يوسف الليدر</p>
     <p class="copy">ود مدني – ولاية الجزيرة</p>
     <p class="copy"><strong>جميع الحقوق محفوظة</strong></p>
     <div class="designer">
       <span>ود العمدة لتصميم وتطوير المواقع</span>
       <div class="dbtns">
-        <a class="dbtn" href="https://wa.me/249114679276?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D8%A3%D9%88%20%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D9%85%D9%88%D9%82%D8%B9" target="_blank" rel="noopener" aria-label="واتساب ود العمدة لتصميم المواقع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>واتساب</a>
+        <a class="dbtn" href="https://wa.me/249114679276?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A3%D9%88%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82." target="_blank" rel="noopener" aria-label="واتساب ود العمدة لتصميم المواقع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>واتساب</a>
         <a class="dbtn" href="tel:+249114679276" aria-label="اتصال بود العمدة لتصميم المواقع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>مكالمة</a>
-        <span class="dnum" dir="ltr">0114679276</span>
       </div>
     </div>
   </div>
 </footer>
-<a class="fab" href="https://wa.me/249123779919" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
+<div class="help" id="instHelp" role="dialog" aria-modal="true" aria-labelledby="instHelpT">
+  <div class="box">
+    <h3 id="instHelpT">تثبيت التطبيق</h3>
+    <p id="instHelpP"></p>
+    <button class="btn call" id="instHelpX" type="button">حسناً</button>
+  </div>
+</div>
+<div class="toast" id="instToast" role="status">✓ تم تثبيت التطبيق على هاتفك</div>
+<a class="fab" href="https://wa.me/249123779919?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D9%85%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D9%81%D9%8A%D8%B2%D9%8A%D8%A7%D8%A1%20%D9%88%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%D9%87%D8%A7." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg></a>
 
 <script>
-/* موقع الأستاذ محمد يوسف محمد - الليدر: السلوك */
+/* موقع الأستاذ محمد يوسف الليدر: السلوك */
 document.getElementById('year').textContent=new Date().getFullYear();
 var menu=document.querySelector('.menu'),nav=document.querySelector('nav');
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
 menu.onclick=function(){toggle(!nav.classList.contains('open'))};
 nav.onclick=function(){toggle(false)};
 
-/* بعد رفع الموقع: أي كتاب ملفه غير موجود يظهر زره "قريباً" */
-if(location.protocol.indexOf('http')===0){
-  document.querySelectorAll('.dl').forEach(function(a){
-    fetch(a.getAttribute('href'),{method:'HEAD'}).then(function(r){
-      if(r.status===404){
-        a.removeAttribute('href');a.setAttribute('aria-disabled','true');
-        a.querySelector('span').textContent='سيتوفر قريباً';
-      }
+/* أزرار التنزيل: إذا الملف موجود يظهر زر التنزيل، وإلا تظهر "ستتوفر قريباً" */
+(function(){
+  var links=document.querySelectorAll('.dl');
+  var web=location.protocol.indexOf('http')===0;
+  links.forEach(function(a){
+    var url=a.getAttribute('href'),label=a.querySelector('span'),text=label.textContent;
+    function soon(){a.removeAttribute('href');a.setAttribute('aria-disabled','true');label.textContent='ستتوفر قريباً'}
+    function ready(){a.setAttribute('href',url);a.removeAttribute('aria-disabled');label.textContent=text}
+    if(!web)return; /* عند الفتح من الجهاز مباشرة تبقى الأزرار كما هي */
+    soon();
+    var ctl=window.AbortController?new AbortController():null;
+    fetch(url,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){
+      var type=(r.headers.get('content-type')||'').toLowerCase();
+      if(r.ok&&type.indexOf('text/html')===-1)ready();
+      if(ctl)ctl.abort();
     }).catch(function(){});
   });
-}
+})();
 var fab=document.querySelector('.fab');
-function f(){fab.classList.toggle('off',window.scrollY<500)}
-addEventListener('scroll',f,{passive:true});f();
+function f(){var nearEnd=window.scrollY+window.innerHeight>document.documentElement.scrollHeight-260;fab.classList.toggle('off',window.scrollY<500||nearEnd)}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+
+/* ===== تثبيت التطبيق (PWA) ===== */
+(function(){
+  var deferred=null;
+  var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var btn=document.getElementById('installBtn'),bar=document.getElementById('installBar'),
+      help=document.getElementById('instHelp'),helpP=document.getElementById('instHelpP'),toast=document.getElementById('instToast');
+  var KEY='leader_install_dismissed';
+  function dismissed(){try{var t=+localStorage.getItem(KEY);return t&&Date.now()-t<3*864e5}catch(e){return false}}
+  function remember(){try{localStorage.setItem(KEY,Date.now())}catch(e){}}
+  function hideAll(){btn.classList.remove('show');bar.classList.remove('show')}
+  function showHelp(){
+    helpP.textContent=ios
+      ?'اضغط على زر المشاركة في متصفح سفاري، ثم اختر «إضافة إلى الشاشة الرئيسية».'
+      :'افتح قائمة المتصفح (⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+    help.classList.add('show');
+  }
+  function install(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(c){deferred=null;if(c.outcome==='accepted')hideAll()});
+    }else showHelp();
+  }
+  if(!standalone){
+    btn.classList.add('show');
+    if(!dismissed())setTimeout(function(){bar.classList.add('show')},1200);
+  }
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
+  addEventListener('appinstalled',function(){
+    hideAll();deferred=null;toast.classList.add('show');
+    setTimeout(function(){toast.classList.remove('show')},4000);
+  });
+  btn.onclick=install;
+  document.getElementById('installBarBtn').onclick=install;
+  document.getElementById('installBarX').onclick=function(){bar.classList.remove('show');remember()};
+  document.getElementById('instHelpX').onclick=function(){help.classList.remove('show')};
+  help.onclick=function(e){if(e.target===help)help.classList.remove('show')};
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+    addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+})();
 </script>
 </body>
 </html>
