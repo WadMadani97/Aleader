@@ -1,6 +1,6 @@
 /* خدمة التطبيق: تخزين الصفحة للفتح السريع، والملفات PDF تُحمَّل دائماً من الإنترنت */
 var CACHE='leader-v2';
-var SHELL=['./','index.html','manifest.webmanifest','images/crown.png','icons/icon-192.png','icons/icon-512.png','images/personal-photo.jpg'];
+var SHELL=['./','index.html','manifest.webmanifest','images/crown.png','images/icon-192.png','images/icon-512.png','images/personal-photo.jpg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
 });
