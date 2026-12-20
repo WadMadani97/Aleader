@@ -1,7 +1,7 @@
 {
   "name": "الليدر",
   "short_name": "الليدر",
-  "description": "كتب وأوراق عمل الفيزياء للأستاذ محمد يوسف الليدر – ود مدني",
+  "description": "كتب وأوراق عمل الفيزياء للأستاذ محمد يوسف الليدر",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
