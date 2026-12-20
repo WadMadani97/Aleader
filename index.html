@@ -251,6 +251,19 @@ footer{background:#060f1d}
 footer{position:relative;border-top:0;padding-top:40px}
 footer::before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#ffc93c99 30%,#45d6e8aa 50%,#ffc93c99 70%,transparent)}
 footer::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);border-radius:3px;background:linear-gradient(135deg,var(--gold),#e08a00);box-shadow:0 0 0 5px #060f1d,0 0 18px #ffc93c99}
+
+/* ===== نافذة الترحيب (تظهر مرة واحدة عند أول زيارة) ===== */
+.welcome{display:none;position:fixed;inset:0;z-index:80;background:#040b16d9;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.welcome.show{display:flex}
+.wbox{position:relative;width:min(380px,100%);text-align:center;padding:34px 24px 26px;border-radius:24px;color:#fff;background:linear-gradient(165deg,#123a73,var(--navy));border:1px solid #ffffff22;box-shadow:0 30px 70px -20px #000a;animation:wpop .35s ease}
+@keyframes wpop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.wcrown{display:block;width:64px;height:64px;margin:0 auto 14px;background:url(images/crown.png) center/contain no-repeat;filter:drop-shadow(0 6px 14px #ffc93c66)}
+.wbox h3{font-size:21px;font-weight:900;color:var(--gold);margin-bottom:8px}
+.wbox p{font-size:14px;color:#c3d2e8;margin:0 0 20px;line-height:1.8}
+.wbox .btn{width:100%}
+.wx{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff26;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.wx:hover{background:#ffffff26}
+@media (prefers-reduced-motion:reduce){.wbox{animation:none}}
 </style>
 </head>
 <body>
@@ -263,6 +276,14 @@ footer::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:1
   </div>
 </div>
 
+<div class="welcome" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeT">
+  <div class="wbox">
+    <button class="wx" id="welcomeX" type="button" aria-label="إغلاق">×</button>
+    <span class="wcrown" aria-hidden="true"></span>
+    <h3 id="welcomeT">مرحباً بك في منصة الليدر التعليمية</h3>
+    <p>كل ما تحتاجه في الفيزياء: شرح مبسّط، كتب، وأوراق عمل بصيغة PDF في مكان واحد.</p>
+  </div>
+</div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home"><b class="crown" aria-hidden="true"></b><span>الليدر في الفيزياء<small>الأستاذ محمد يوسف الليدر</small></span></a>
