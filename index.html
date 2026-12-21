@@ -264,6 +264,18 @@ footer::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:1
 .wx{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff26;color:#fff;font-size:20px;line-height:1;cursor:pointer}
 .wx:hover{background:#ffffff26}
 @media (prefers-reduced-motion:reduce){.wbox{animation:none}}
+
+/* ===== نص الترويسة الجديد: مزايا + وصف + شعار ===== */
+.lead{margin:14px 0 22px;text-align:center}
+.highlights{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0;margin:0 0 14px}
+.highlights li{display:flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff26;border-radius:30px;padding:8px 18px;font-size:14px;font-weight:800;color:#fff}
+.highlights .hi{font-size:16px;line-height:1}
+.lead-text{font-size:15px;line-height:1.9;color:#c3d2e8;max-width:620px;margin:0 auto 14px}
+.lead-tag{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--gold);background:#ffc93c14;border:1px solid #ffc93c3a;border-radius:16px;padding:10px 20px}
+.lead-tag .hi{font-size:17px}
+@media (max-width:800px){.highlights li{font-size:13px;padding:7px 14px}.lead-text{font-size:14px}.lead-tag{font-size:13.5px;padding:8px 16px;text-align:right}}
+
+.about-lead{font-size:16px;font-weight:700;color:#fff;margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -300,7 +312,14 @@ footer::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:1
       <span class="tag">منصة الليدر التعليمية بالفيزياء</span>
       <div class="title"><span class="crown" aria-hidden="true"></span><h1>الليدر<span class="sub2" style="-webkit-text-fill-color:#fff">في الفيزياء</span></h1></div>
       <p class="name">أ. محمد يوسف الليدر</p>
-      <p class="lead">افهم الفيزياء وخلّي المسائل أسهل. نفهم القانون من أصله، ثم نحل خطوة بخطوة حتى تتعامل مع أي سؤال بثقة.</p>
+      <div class="lead">
+        <ul class="highlights">
+          <li><span class="hi">🎓</span>ماجستير في الفيزياء</li>
+          <li><span class="hi">⭐</span>خبرة أكثر من 10 أعوام في التدريس</li>
+        </ul>
+        <p class="lead-text">شرح متكامل ومبسط، تأسيس قوي، تدريب على المسائل، وإتقان المنهج بأحدث أساليب الشرح.</p>
+        <p class="lead-tag"><span class="hi">🔥</span>مع الليدر.. لا تحفظ الفيزياء، بل افهمها وأبدع فيها!</p>
+      </div>
       <div class="btns"><a class="btn call" href="#worksheets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>أوراق العمل</a><a class="btn ghost" href="#books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>الكتب</a></div>
     </div>
     <div class="visual">
@@ -409,8 +428,7 @@ footer::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:1
   <div class="wrap about">
     <p class="quote">«الفيزياء ليست حفظ قوانين، بل فهم كيف يعمل العالم»</p>
     <div>
-      <h2>الأستاذ محمد يوسف الليدر</h2>
-      <p>أستاذ الفيزياء بمدينة ود مدني. تواصل معه للاستفسار عن الدروس ومواعيدها.</p>
+      <p class="about-lead">أستاذ الفيزياء بمدينة ود مدني. تواصل معه للاستفسار عن الدروس ومواعيدها.</p>
       <ul class="points"><li>شرح مبسّط ومنظّم</li><li>التركيز على الفهم</li><li>التدرّج في حل المسائل</li><li>التواصل المباشر</li></ul>
     </div>
   </div>
